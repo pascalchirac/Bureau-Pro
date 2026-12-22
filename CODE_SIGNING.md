@@ -2,9 +2,9 @@
 
 ## Signature des versions actuellement disponibles
 
-Le projet Bureau Pro prépare sa demande d'admission à [SignPath Foundation](https://signpath.org/). L'admission, l'attribution d'un certificat et la configuration du service restent en attente. Les installateurs actuellement générés par le dépôt ne portent pas de signature Authenticode de SignPath Foundation.
+Le projet Bureau Pro a soumis sa demande d'admission à [SignPath Foundation](https://signpath.org/). L'admission, l'attribution d'un certificat et la configuration du service restent en attente. Les installateurs actuellement générés par le dépôt ne portent pas de signature Authenticode de SignPath Foundation.
 
-The project is preparing an application for free code signing through SignPath.io with a certificate issued to SignPath Foundation. Availability depends on the Foundation's acceptance and the configuration of a verified build. This policy will be updated to show the approved attribution once free signing is granted.
+The project has submitted an application for free code signing through SignPath.io with a certificate issued to SignPath Foundation. Availability depends on the Foundation's acceptance and the configuration of a verified build. This policy will be updated to show the approved attribution once free signing is granted.
 
 ## Rôles du projet
 
