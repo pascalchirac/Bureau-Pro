@@ -27,7 +27,7 @@ L'installateur fonctionne pour le compte Windows courant. Le traitement du Burea
 
 ### Signature des fichiers distribués
 
-Le projet prépare sa demande de signature de code auprès de SignPath Foundation. Les premiers installateurs sont **non signés**. Une empreinte SHA-256 permet de comparer le fichier téléchargé à celui publié, mais ne remplace pas une signature Authenticode. Windows peut avertir lors de l'ouverture d'un installateur non signé. Le statut de signature sera publié avec chaque version.
+Le projet a soumis sa demande de signature de code auprès de SignPath Foundation et attend son examen. Les premiers installateurs sont **non signés**. Une empreinte SHA-256 permet de comparer le fichier téléchargé à celui publié, mais ne remplace pas une signature Authenticode. Windows peut avertir lors de l'ouverture d'un installateur non signé. Le statut de signature sera publié avec chaque version.
 
 ## Désinstallation
 
