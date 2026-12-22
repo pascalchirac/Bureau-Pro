@@ -6,6 +6,12 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      publish_release:
+        description: 'Publish the unsigned MSI release from main (creates a version tag)'
+        type: boolean
+        required: false
+        default: false
   release:
     types: [published]
 
@@ -56,7 +62,7 @@ jobs:
           if-no-files-found: error
 
   attach-release-assets:
-    if: github.event_name == 'release' && github.event.action == 'published'
+    if: (github.event_name == 'release' && github.event.action == 'published') || (github.event_name == 'workflow_dispatch' && inputs.publish_release == true && github.ref == 'refs/heads/main')
     needs: build
     runs-on: windows-2022
     permissions:
@@ -66,15 +72,40 @@ jobs:
         with:
           name: BureauPro-unsigned
           path: release
-      - name: Verify and attach release assets
+      - name: Verify and publish release assets
         shell: powershell
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $name = 'BureauPro-' + $env:GITHUB_REF_NAME.TrimStart('v') + '.msi'
-          $package = Join-Path .\release $name
+          $packages = @(Get-ChildItem -LiteralPath .\release -Filter 'BureauPro-*.msi' -File)
+          if ($packages.Count -ne 1) { throw 'Expected exactly one MSI' }
+          $package = $packages[0].FullName
+          $name = $packages[0].Name
+          if ($name -notmatch '^BureauPro-(\d+\.\d+\.\d+)\.msi$') { throw 'Unexpected MSI version' }
+          $version = $Matches[1]
+          $tag = 'v' + $version
           $checksum = Join-Path .\release 'SHA256SUMS.txt'
           $actual = (Get-FileHash -LiteralPath $package -Algorithm SHA256).Hash
           if ((Get-Content -LiteralPath $checksum -Raw).Trim() -ne "$actual  $name") { throw 'Checksum mismatch' }
-          gh release upload $env:GITHUB_REF_NAME $package $checksum --repo $env:GITHUB_REPOSITORY
-          if ($LASTEXITCODE -ne 0) { throw 'Release upload failed' }
+          if ($env:GITHUB_EVENT_NAME -eq 'release') {
+            if ($env:GITHUB_REF_NAME -ne $tag) { throw 'Release tag does not match MSI version' }
+            gh release upload $tag $package $checksum --repo $env:GITHUB_REPOSITORY
+          } else {
+            $notes = @'
+          Bureau Pro is a free, open-source Windows 10/11 desktop organizer by EPEY Pascal Chirac.
+
+          - Preview files, folders and application shortcuts before moving them.
+          - Organize by category, prevent overwrites and restore files from the local history.
+          - French graphical interface. No automatic collection or transmission of user data.
+          - GNU GPL v3.0 only. Source code and build workflow are available in this repository.
+
+          **Signature status: unsigned.** The project's application to SignPath Foundation is being prepared. Windows may display a security notice. See [Code signing policy](https://github.com/pascalchirac/Bureau-Pro/blob/main/CODE_SIGNING.md) and [installation guide](https://github.com/pascalchirac/Bureau-Pro/blob/main/README.md).
+
+          The MSI and SHA-256 checksum below come from the verified public GitHub Actions build.
+          '@
+            $notesPath = Join-Path .\release 'release-notes.md'
+            [IO.File]::WriteAllText($notesPath, $notes, [Text.UTF8Encoding]::new($false))
+            gh release create $tag $package $checksum --repo $env:GITHUB_REPOSITORY --target $env:GITHUB_SHA --title "Bureau Pro $version - First public release" --notes-file $notesPath
+          }
+          if ($LASTEXITCODE -ne 0) { throw 'Release publication failed' }
+
