@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft configuration. Requires SignPath Foundation acceptance and project configuration. -->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <zip-file>
+    <msi-file path="BureauPro-*.msi" subject="Bureau Pro" author="EPEY Pascal Chirac">
+      <powershell-file path="BureauPro.ps1">
+        <authenticode-sign/>
+      </powershell-file>
+      <powershell-file path="Ranger_Bureau.ps1">
+        <authenticode-sign/>
+      </powershell-file>
+      <powershell-file path="Ranger_Raccourcis.ps1">
+        <authenticode-sign/>
+      </powershell-file>
+      <authenticode-sign/>
+    </msi-file>
+  </zip-file>
+</artifact-configuration>

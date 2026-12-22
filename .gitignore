@@ -1,0 +1,13 @@
+/dist/
+__pycache__/
+*.py[cod]
+*.msi
+*.cab
+*.log
+/_ForceCodepage.idt
+/build/_ForceCodepage.idt
+*.pfx
+*.p12
+.env
+.env.*
+/tests/.smoke-*/

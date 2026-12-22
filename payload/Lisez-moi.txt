@@ -1,0 +1,29 @@
+﻿BUREAU PRO — VERSION 1.0.0
+Développé par EPEY Pascal Chirac
+Application gratuite pour Windows 10 et Windows 11.
+
+UTILISATION
+1. Installez Bureau Pro puis ouvrez-le depuis le menu Démarrer ou son raccourci sur le Bureau.
+2. Sélectionnez les fichiers, les dossiers et/ou les raccourcis à organiser.
+3. Cliquez sur « Prévisualiser le rangement » pour voir les destinations proposées.
+4. Cliquez sur « Ranger le Bureau » et confirmez le classement.
+
+Les fichiers sont organisés par thème et par type dans « Bureau - Classement ».
+Les raccourcis personnels sont classés dans « Applications ». Les applications non reconnues rejoignent « Autres raccourcis ».
+L'option « Inclure le Bureau commun » permet de traiter les raccourcis partagés avec les autres comptes de l'ordinateur. Windows peut demander une autorisation administrateur.
+
+RESTAURATION
+L'historique se trouve dans « Bureau - Classement\00 - Historique ».
+Les boutons de restauration permettent d'annuler le dernier classement des fichiers et dossiers ou celui des raccourcis. En cas de conflit, le fichier existant est conservé et l'incident est indiqué dans le rapport.
+
+DÉSINSTALLATION
+Ouvrez Paramètres > Applications > Applications installées > Bureau Pro, puis choisissez Désinstaller.
+Les documents et les dossiers de classement créés par vos opérations sont vos données et restent accessibles après la désinstallation.
+
+AUTEUR
+EPEY Pascal Chirac
+Portfolio : https://pascalchirac.github.io/PORTFOLIO/
+Vous pouvez utiliser et distribuer cet installateur gratuitement.
+
+LICENCE
+Copyright © 2026 EPEY Pascal Chirac. Bureau Pro est distribué sous licence GNU GPL v3 uniquement (GPL-3.0-only), sans garantie. Le texte complet est fourni dans LICENSE.txt. Le code source et les scripts de compilation sont disponibles dans le dépôt public https://github.com/pascalchirac/Bureau-Pro.
