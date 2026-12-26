@@ -32,7 +32,7 @@ Le **MSI 1.0.0 est non signé**. Windows peut afficher un avertissement. La somm
 
 ## Édition Microsoft Store
 
-Une édition MSIX native est en préparation. Elle est conçue pour le Bureau personnel et fonctionne avec les droits du compte Windows courant. Sa disponibilité et sa signature dépendent de la certification Microsoft Store.
+Une édition MSIX native est en préparation. Elle est conçue pour le Bureau personnel et fonctionne avec les droits du compte Windows courant. Sa disponibilité et sa signature dépendent de la certification Microsoft Store. Le [code de l’édition MSIX et son guide de compilation](store/) sont disponibles dans ce dépôt.
 
 ## Désinstaller
 

@@ -1,0 +1,35 @@
+name: Verify Bureau Pro MSIX
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'store/**'
+      - 'payload/**'
+      - 'LICENSE'
+      - '.github/workflows/store-build.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'store/**'
+      - 'payload/**'
+      - 'LICENSE'
+      - '.github/workflows/store-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test sorting and recovery on a temporary desktop
+        shell: powershell
+        run: .\store\tests\Test-Organizer.ps1 -LegacyPayload .\payload
+      - name: Compile and validate a development MSIX
+        shell: powershell
+        run: .\store\Build-Msix.ps1 -Development
